@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>JUMP 人格测试 | 解锁你的成员动物灵魂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f7f9fc 0%, #eef2f8 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            color: #1a2c3e;
+        }
+
+        .test-container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 48px 48px 56px 56px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .test-header {
+            background: #2d3e50;
+            background-image: radial-gradient(circle at 10% 30%, rgba(255,215,150,0.15) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            padding: 2rem 1.8rem 1.8rem;
+            text-align: center;
+            color: white;
+            border-bottom: 5px solid #ffcf7a;
+        }
+
+        .test-header h1 {
+            font-size: 2.2rem;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFF9E6, #FFE2A4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .test-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .badge-info {
+            background: rgba(255,255,240,0.2);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .progress-area {
+            padding: 1rem 2rem 0.2rem;
+            background: white;
+        }
+
+        .progress-track {
+            background: #e9edf2;
+            border-radius: 30px;
+            height: 10px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #ffb347;
+            background: linear-gradient(90deg, #ffb347, #ff9f2e);
+            width: 0%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.25s ease;
+        }
+
+        .counter {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #5c6f87;
+            margin-top: 0.4rem;
+            font-weight: 500;
+        }
+
+        .question-card {
+            padding: 1.8rem 2rem 2rem;
+            background: white;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 2rem;
+            color: #1f2e3f;
+            border-left: 5px solid #ffb347;
+            padding-left: 1.1rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .option {
+            background: #f9fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 60px;
+            padding: 0.9rem 1.4rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #2c3f55;
+        }
+
+        .option:hover {
+            background: #fff4e6;
+            border-color: #ffcf8a;
+            transform: scale(0.99);
+        }
+
+        .option.selected {
+            background: #fff1e0;
+            border-color: #ffa62e;
+            box-shadow: 0 4px 12px rgba(255, 163, 46, 0.2);
+            color: #b45f06;
+        }
+
+        .option-prefix {
+            font-weight: 700;
+            background: #eef2f9;
+            border-radius: 40px;
+            padding: 0.2rem 0.9rem;
+            font-size: 0.8rem;
+            color: #5c6f87;
+            margin-right: 12px;
+            display: inline-block;
+            width: 38px;
+            text-align: center;
+        }
+
+        .option.selected .option-prefix {
+            background: #ffd966;
+            color: #4a3b1c;
+        }
+
+        .option-text {
+            flex: 1;
+            padding-left: 6px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        button {
+            background: white;
+            border: 1.5px solid #cddfe7;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #2c4c6e;
+        }
+
+        button.primary {
+            background: #ffb347;
+            border: none;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        button.primary:hover {
+            background: #ff9f1c;
+            transform: translateY(-2px);
+        }
+
+        button.secondary:hover {
+            background: #e9f0f5;
+            border-color: #bdd3e4;
+        }
+
+        .result-area {
+            background: #fefaf5;
+            border-top: 2px dashed #ffe1b3;
+            padding: 2rem 2rem 2.2rem;
+            text-align: center;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 40px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            text-align: left;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .result-animal {
+            font-size: 4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #cb7b2e, #f6b352);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+        }
+
+        .result-sub {
+            font-size: 1rem;
+            color: #f29c33;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .result-desc {
+            color: #2c4c6e;
+            font-size: 1.02rem;
+            line-height: 1.55;
+            margin: 1rem 0 0.8rem;
+            white-space: pre-line;
+        }
+
+        .reset-btn {
+            background: #2d3e50;
+            color: white;
+            border: none;
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 50px;
+        }
+
+        .reset-btn:hover {
+            background: #1e2f3f;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #8da0b0;
+            margin-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .question-card {
+                padding: 1.2rem 1.2rem 1.8rem;
+            }
+            .question-text {
+                font-size: 1.35rem;
+            }
+            .option {
+                padding: 0.7rem 1rem;
+                flex-wrap: wrap;
+            }
+            .test-header h1 {
+                font-size: 1.7rem;
+            }
+            .result-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container" id="nctdApp">
+    <div class="test-header">
+        <h1>🐾 JUMP 人格测试</h1>
+        <p>20道题 · 解锁你的成员动物灵魂</p>
+        <div class="badge-info">✨ 凭直觉选择 · 揭晓你是哪一位成员 ✨</div>
+    </div>
+
+    <div id="quizPanel">
+        <div class="progress-area">
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="counter" id="qCounter">第1 / 20题</div>
+        </div>
+        <div class="question-card">
+            <div class="question-text" id="questionText">加载中...</div>
+            <div class="options-list" id="optionsContainer"></div>
+            <div class="nav-buttons">
+                <button id="prevBtn" class="secondary">◀ 上一题</button>
+                <button id="nextBtn" class="primary">下一题 ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultPanel" class="result-area hide">
+        <div class="result-card">
+            <div class="result-header">
+                <div class="result-animal" id="resultEmoji">🦊</div>
+                <div class="result-title" id="resultTitle">山田凉介</div>
+                <div class="result-sub" id="resultSub">✨ 你的成员灵魂 ✨</div>
+            </div>
+            <div class="result-desc" id="resultDesc"></div>
+            <button id="resetTestBtn" class="reset-btn">🌿 重新测试</button>
+        </div>
+    </div>
+    <footer>💚 每个选项代表一种倾向 · 最终揭秘你的成员灵魂 💚</footer>
+</div>
+
+<script>
+    // ---------- 20道题目 (完全参照用户要求) ----------
+    const QUESTIONS = [
+        { text: "朋友遇到麻烦，你通常会？", options: ["立刻认真帮他分析、想办法", "温柔安慰，陪在身边听他说", "用搞笑逗他开心，转移注意力", "默默做事帮忙，不怎么说话"] },
+        { text: "团队合作时，你的角色更接近？", options: ["统筹安排、把控节奏", "照顾大家情绪、调和气氛", "活跃气氛、带动热情", "踏实执行、默默完成任务"] },
+        { text: "面对不熟悉的人，你会？", options: ["主动搭话，很快熟络", "温和有礼，保持距离感", "有点害羞，等别人先开口", "观察一阵，再决定要不要亲近"] },
+        { text: "压力大的时候你会？", options: ["独自冷静梳理，尽快解决", "找信任的人倾诉", "用运动、玩乐发泄", "装作没事，慢慢消化"] },
+        { text: "你觉得自己最大优点是？", options: ["可靠、有责任感", "温柔、善解人意", "乐观、有活力", "沉稳、坚持到底"] },
+        { text: "别人对你的第一印象多半是？", options: ["帅气冷静、很可靠", "温柔治愈、好相处", "开朗有趣、很元气", "安静低调、有点神秘"] },
+        { text: "做决定时你更偏向？", options: ["理性思考，不冲动", "顾及他人感受", "凭直觉和心情", "谨慎犹豫，想很久"] },
+        { text: "在舞台/镜头前，你会？", options: ["气场全开，很有领袖感", "温柔微笑，稳定发挥", "活力满满，表情丰富", "认真专注，低调帅气"] },
+        { text: "喜欢的相处模式是？", options: ["带领大家一起行动", "三五好友轻松聊天", "热热闹闹一起玩", "安静陪伴，不用多说话"] },
+        { text: "被夸奖时你的反应是？", options: ["大方接受，从容回应", "有点害羞但礼貌感谢", "开心到直接表现出来", "淡淡一笑，不太外露"] },
+        { text: "遇到意外突发状况，你会？", options: ["立刻冷静处理", "先安抚身边人", "有点慌但很快调整", "先观察再慢慢行动"] },
+        { text: "你更擅长？", options: ["逻辑、规划、带队", "沟通、照顾、共情", "综艺、搞笑、活跃气氛", "专注、坚持、细节控"] },
+        { text: "对未来的态度是？", options: ["有明确目标，稳步前进", "顺其自然，珍惜当下", "充满期待，积极尝试", "不太想太远，踏实过好现在"] },
+        { text: "生气时你会？", options: ["直接表达，但讲道理", "隐忍，不想破坏气氛", "情绪来得快去得快", "沉默冷战，自己消化"] },
+        { text: "穿衣风格更偏向？", options: ["简洁帅气、成熟风", "温柔干净、清新风", "休闲活力、潮流风", "低调简约、低调风"] },
+        { text: "朋友约你出去玩，你通常？", options: ["负责安排路线和计划", "跟着大家，配合度高", "超积极响应，超兴奋", "只要舒服就行，不太挑"] },
+        { text: "学习/工作时你是？", options: ["严格要求自己，追求完美", "认真踏实，稳中求进", "效率高但容易三分钟热度", "慢热但一旦投入很持久"] },
+        { text: "你更吸引别人的点是？", options: ["可靠成熟的安全感", "温柔治愈的亲和力", "阳光元气的感染力", "神秘安静的独特感"] },
+        { text: "面对喜欢的人，你会？", options: ["主动靠近，认真表达", "温柔关心，慢慢靠近", "用玩笑试探，轻松相处", "默默关注，不太敢行动"] },
+        { text: "别人拜托你事情，你通常？", options: ["答应就一定做到", "不忍心拒绝，尽量帮", "爽快答应，热情帮忙", "看情况，不喜欢勉强自己"] }
+    ];
+
+    const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+    // ---------- 结果映射：7种成员 (按照描述顺序) ----------
+    const MEMBER_RESULTS = [
+        {
+            id: "yamada",
+            title: "山田凉介",
+            emoji: "🦊",
+            desc: "你像山田凉介一样，外表冷静帅气，内心却细腻又有担当。平时话不多，但做事认真可靠，关键时刻总能让人安心。你有很强的责任感，习惯默默努力，不轻易表露情绪，却会用行动照顾身边的人。面对选择时理性又果断，既有成熟的气场，又藏着温柔的一面。在人群中你往往是让人信赖的存在，自带一种沉稳又耀眼的气质，低调却无法被忽视，越相处越能感受到你的魅力与可靠，是团队里默默发光的核心力量。"
+        },
+        {
+            id: "chinen",
+            title: "知念侑李",
+            emoji: "🐿️",
+            desc: "你像知念侑李一样，灵动可爱、元气满满，自带治愈感。性格温和柔软，待人真诚贴心，很会观察别人的情绪，总能在不经意间温暖他人。你不喜欢争执，习惯用轻松的方式化解尴尬，笑起来让人觉得世界都变柔软。虽然外表看起来小巧可爱，内心却很坚韧，面对困难也能保持乐观。你擅长用温柔化解一切，让人相处起来毫无压力，是朋友心中最治愈、最让人想靠近的存在，永远带着少年感的鲜活与温暖。"
+        },
+        {
+            id: "inoo",
+            title: "伊野尾慧",
+            emoji: "🦉",
+            desc: "你像伊野尾慧一样，聪明冷静、思路清晰，自带一种沉稳知性的气质。你做事认真严谨，喜欢思考与规划，不喜欢冲动行事，对自己和他人都有一定要求。平时看起来安静低调，实则内心通透，观察力极强，很多事情都默默看在眼里。你不擅长热闹场合，但在熟悉的人面前会展现温柔幽默的一面。理性又温柔，可靠又内敛，让人觉得安心又有距离感，是那种越了解越觉得有深度的类型，自带慵懒又清醒的独特魅力。"
+        },
+        {
+            id: "yaotome",
+            title: "八乙女光",
+            emoji: "🐶",
+            desc: "你像八乙女光一样，开朗阳光、活力十足，是团队里的气氛制造者。性格直率热情，爱笑爱闹，走到哪里都能带来快乐，从不吝啬表达自己的情绪。你待人真诚不做作，喜欢热闹，也很会照顾朋友，愿意为了大家开心而主动活跃气氛。虽然偶尔显得大大咧咧，但内心非常温柔，对重要的人十分重视。你像小太阳一样充满能量，和你在一起永远不会无聊，轻松又治愈，让人忍不住被你感染，是朋友眼里永远鲜活的快乐源泉。"
+        },
+        {
+            id: "takaki",
+            title: "高木雄也",
+            emoji: "🦁",
+            desc: "你像高木雄也一样，气场强大、直率可靠，有着天生的领袖气质。性格爽快直接，做事果断有魄力，不喜欢拖泥带水，对认定的事情会坚持到底。你重情重义，非常照顾身边的人，习惯站在前面承担责任，给人强烈的安全感。外表看起来有些强势，内心却很温柔，对朋友真诚仗义。在团队中你往往是让人依靠的核心，稳重又可靠，自带一种让人信服的成熟魅力，既有野性的张力，又有温柔的底色，越相处越让人安心。"
+        },
+        {
+            id: "arioka",
+            title: "有冈大贵",
+            emoji: "🐣",
+            desc: "你像有冈大贵一样，活泼机灵、反应超快，自带有趣的综艺感。性格开朗外向，擅长社交，很容易和人打成一片，说话幽默风趣，总能逗笑身边的人。你乐观积极，面对压力也能快速调整心态，不喜欢被束缚，喜欢轻松自由的氛围。待人真诚大方，不记仇不纠结，相处起来轻松愉快。你是人群中的快乐源泉，灵动又讨喜，让人觉得亲切又舒服，和你在一起永远充满欢乐，是团队里的气氛担当与开心果。"
+        },
+        {
+            id: "yabu",
+            title: "薮宏太",
+            emoji: "🐰",
+            desc: "你像薮宏太一样，温柔坚定、细腻通透，是团队里默默守护的温柔支柱。性格沉稳内敛，不张扬不浮躁，做事认真踏实，对自己有极高的要求，始终保持着对舞台与生活的热爱。你共情力极强，总能敏锐捕捉到身边人的情绪，用温柔的方式给予陪伴与支持，不擅长刻意表达，却会用行动证明心意。外表清爽干净，自带少年感，内心成熟通透，既有温柔治愈的一面，又有坚定强大的内核，是越相处越让人觉得安心、值得信赖的存在。"
+        }
+    ];
+
+    // 根据 A/B/C/D 统计结果智能匹配7位成员之一 (结合题目倾向与成员气质)
+    // 算法设计: 基于四个维度的比例和突出特质来映射到最适合的成员，确保结果多样性。
+    function matchMemberFromCounts(counts) {
+        const { A, B, C, D } = counts;
+        const total = A + B + C + D;
+        if (total === 0) return MEMBER_RESULTS[0];
+
+        // 计算主要倾向与次要倾向
+        let maxCount = Math.max(A, B, C, D);
+        let primary = '';
+        if (maxCount === A) primary = 'A';
+        else if (maxCount === B) primary = 'B';
+        else if (maxCount === C) primary = 'C';
+        else primary = 'D';
+
+        // 计算第二高倾向 (用于细分)
+        let secondaries = [];
+        if (primary !== 'A' && A === maxCount) secondaries.push('A');
+        if (primary !== 'B' && B === maxCount) secondaries.push('B');
+        if (primary !== 'C' && C === maxCount) secondaries.push('C');
+        if (primary !== 'D' && D === maxCount) secondaries.push('D');
+        let secondary = secondaries.length ? secondaries[0] : null;
+        
+        // 计算权重比例帮助决策清爽/混合类型
+        const rateA = A / total;
+        const rateB = B / total;
+        const rateC = C / total;
+        const rateD = D / total;
+        const isBalancedAB = (Math.abs(A - B) <= Math.max(2, total*0.12)) && (A >= 3 && B >= 3) && (A+B >= C+D);
+        const isWitty = (primary === 'C') && (secondary === 'A' || secondary === 'B');
+        const isMysticCool = (primary === 'D') && (secondary === 'A' || secondary === 'C' || (D - maxCount/2 > 2));
+        const isLeadershipHeavy = (primary === 'A') && (A >= B + 2 || A >= C + 2) && rateA > 0.35;
+        
+        // 详细映射到7位成员气质:
+        // 山田凉介🦊: 冷静帅气 + 责任感强 + 理性果断 (A主导或A+D)
+        // 知念侑李🐿: 元气治愈 + 温柔细腻 (B主导且C不低 或 B+C)
+        // 伊野尾慧🦉: 沉稳知性 + 安静思考 (D主导且A较高 或 D+A)
+        // 八乙女光🐶: 开朗阳光 + 气氛制造 (C主导且B不低)
+        // 高木雄也🦁: 领袖气场 + 直率可靠 (A主导且C有一定活跃)
+        // 有冈大贵🐣: 活泼机灵 + 综艺感 (C主导且B为辅)
+        // 薮宏太🐰: 温柔坚定 + 细腻通透 (B主导且D较高)
+        
+        // 1. 山田凉介条件: A主导并且偏向沉稳理性 (A>B且A>C且A>=D 或 A主导结合D)
+        if (primary === 'A') {
+            if (isLeadershipHeavy || (A >= B && A >= C && A >= D && rateA >= 0.3)) {
+                // 高木与山田区分: 若C也比较高(外向领导)倾向于高木雄也，否则山田
+                if (rateC > 0.25 && C >= B) return MEMBER_RESULTS[4]; // 高木雄也 领袖感+外放
+                return MEMBER_RESULTS[0]; // 山田凉介
+            }
+            // 平衡型A+B -> 清爽王子但成员中山田凉介同样合适，若有清爽绅士感，仍可山田
+            if (isBalancedAB) return MEMBER_RESULTS[0];
+            // 否则仍默认山田凉介
+            return MEMBER_RESULTS[0];
+        }
+        // 2. B主导: 温柔治愈系
+        else if (primary === 'B') {
+            // 薮宏太 (温柔坚定+细腻+内心强大) 如果同时D较高或者B+C混合且偏向内敛
+            if (rateD > 0.2 || (B >= 5 && D >= 3)) return MEMBER_RESULTS[6]; // 薮宏太🐰
+            // 知念侑李 元气治愈、灵动可爱, 若C也较高(活泼治愈)
+            if (rateC > 0.2) return MEMBER_RESULTS[1];
+            // 默认温柔型给知念侑李更贴切
+            return MEMBER_RESULTS[1];
+        }
+        // 3. C主导: 元气/活力/综艺感
+        else if (primary === 'C') {
+            // 有冈大贵 活泼机灵 综艺感最强 (C+B或C+A 但主要突出幽默)
+            if (isWitty || rateC > 0.4 || (C >= B && C >= A)) {
+                // 区分八乙女光: 八乙女光更阳光开朗重氛围，有冈大贵更机灵搞怪。看B与A比例
+                if (rateB > 0.25 && rateA < 0.2) return MEMBER_RESULTS[3]; // 八乙女光 阳光开朗
+                return MEMBER_RESULTS[5]; // 有冈大贵
+            }
+            // 八乙女光 阳光型气氛制造
+            if (rateB > 0.2) return MEMBER_RESULTS[3];
+            return MEMBER_RESULTS[5];
+        }
+        // 4. D主导: 沉稳内敛/神秘/知性
+        else if (primary === 'D') {
+            if (isMysticCool || (D >= A && D >= B && rateD > 0.35)) {
+                // 伊野尾慧 聪明冷静知性 (D+A)
+                if (rateA > 0.2 || (A >= B && A >= C)) return MEMBER_RESULTS[2];
+                // 薮宏太 温柔内敛 (D+B)
+                if (rateB > 0.2) return MEMBER_RESULTS[6];
+                return MEMBER_RESULTS[2];
+            }
+            return MEMBER_RESULTS[2];
+        }
+        
+        // fallback 优雅保障
+        if (primary === 'A') return MEMBER_RESULTS[0];
+        if (primary === 'B') return MEMBER_RESULTS[1];
+        if (primary === 'C') return MEMBER_RESULTS[5];
+        return MEMBER_RESULTS[2];
+    }
+
+    // ---------- 全局变量 ----------
+    let currentIndex = 0;
+    let answers = new Array(20).fill(null);   // 存储每道题的选项字母 'A','B','C','D'
+    
+    // DOM 元素
+    const quizPanel = document.getElementById('quizPanel');
+    const resultPanel = document.getElementById('resultPanel');
+    const questionTextEl = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressFill = document.getElementById('progressFill');
+    const qCounter = document.getElementById('qCounter');
+    const resetTestBtn = document.getElementById('resetTestBtn');
+    const resultEmoji = document.getElementById('resultEmoji');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultDesc = document.getElementById('resultDesc');
+    
+    function updateProgress() {
+        const answeredCount = answers.filter(a => a !== null).length;
+        const percent = (answeredCount / QUESTIONS.length) * 100;
+        progressFill.style.width = `${percent}%`;
+        qCounter.innerText = `第${currentIndex + 1} / ${QUESTIONS.length}题   (已答${answeredCount}题)`;
+    }
+    
+    function renderCurrentQuestion() {
+        const qData = QUESTIONS[currentIndex];
+        if (!qData) return;
+        questionTextEl.innerText = qData.text;
+        const currentAnswer = answers[currentIndex];
+        let optionsHtml = '';
+        qData.options.forEach((optText, idx) => {
+            const letter = OPTION_LETTERS[idx];
+            const isSelected = (currentAnswer === letter);
+            const selectedClass = isSelected ? 'selected' : '';
+            optionsHtml += `
+                <div class="option ${selectedClass}" data-letter="${letter}">
+                    <span class="option-prefix">${letter}</span>
+                    <span class="option-text">${escapeHtml(optText)}</span>
+                </div>
+            `;
+        });
+        optionsContainer.innerHTML = optionsHtml;
+        
+        const optionDivs = document.querySelectorAll('.option');
+        optionDivs.forEach(div => {
+            div.addEventListener('click', (e) => {
+                const letter = div.getAttribute('data-letter');
+                answers[currentIndex] = letter;
+                renderCurrentQuestion();
+                updateProgress();
+            });
+        });
+        updateNavButtons();
+        updateProgress();
+    }
+    
+    function updateNavButtons() {
+        if (currentIndex === 0) {
+            prevBtn.style.opacity = '0.5';
+            prevBtn.style.cursor = 'default';
+        } else {
+            prevBtn.style.opacity = '1';
+            prevBtn.style.cursor = 'pointer';
+        }
+        if (currentIndex === QUESTIONS.length - 1) {
+            nextBtn.innerText = '✨ 完成测试 ✨';
+        } else {
+            nextBtn.innerText = '下一题 ▶';
+        }
+    }
+    
+    function goPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        } else {
+            alert('已经是第一题啦～');
+        }
+    }
+    
+    function computeAndShowResult() {
+        const allAnswered = answers.every(ans => ans !== null);
+        if (!allAnswered) {
+            const firstNull = answers.findIndex(a => a === null);
+            if (firstNull !== -1) {
+                currentIndex = firstNull;
+                renderCurrentQuestion();
+                alert(`还剩 ${answers.filter(a => a === null).length} 道题未答，请完成全部题目再解锁结果✨`);
+            }
+            return false;
+        }
+        
+        let countA = 0, countB = 0, countC = 0, countD = 0;
+        answers.forEach(letter => {
+            if (letter === 'A') countA++;
+            else if (letter === 'B') countB++;
+            else if (letter === 'C') countC++;
+            else if (letter === 'D') countD++;
+        });
+        
+        const matched = matchMemberFromCounts({ A: countA, B: countB, C: countC, D: countD });
+        resultEmoji.innerHTML = matched.emoji;
+        resultTitle.innerText = matched.title;
+        resultDesc.innerText = matched.desc;
+        
+        quizPanel.classList.add('hide');
+        resultPanel.classList.remove('hide');
+        return true;
+    }
+    
+    function goNext() {
+        if (answers[currentIndex] === null) {
+            alert('请先选择一个选项吧～ 🌟');
+            return;
+        }
+        if (currentIndex === QUESTIONS.length - 1) {
+            computeAndShowResult();
+        } else {
+            currentIndex++;
+            renderCurrentQuestion();
+        }
+    }
+    
+    function resetTest() {
+        answers = new Array(20).fill(null);
+        currentIndex = 0;
+        resultPanel.classList.add('hide');
+        quizPanel.classList.remove('hide');
+        renderCurrentQuestion();
+        updateProgress();
+    }
+    
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    function bindEvents() {
+        prevBtn.onclick = goPrev;
+        nextBtn.onclick = goNext;
+        resetTestBtn.onclick = resetTest;
+    }
+    
+    function init() {
+        bindEvents();
+        renderCurrentQuestion();
+        updateProgress();
+    }
+    
+    init();
+</script>
+</body>
+</html>
